@@ -33,7 +33,7 @@
     },
     "packages/enterprise": {
       "name": "@sensored/enterprise",
-      "version": "0.0.1",
+      "version": "0.0.2",
       "dependencies": {
         "sensored": "workspace:*",
       },
@@ -71,7 +71,7 @@
     },
     "packages/sensored": {
       "name": "sensored",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "bin": {
         "sensored": "./dist/cli/index.mjs",
       },

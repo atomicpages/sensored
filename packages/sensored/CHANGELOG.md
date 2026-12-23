@@ -47,6 +47,17 @@
 
 * add bunyan and log4js logger adapters, move loggers to src/loggers/ ([#1](https://github.com/atomicpages/sensored/issues/1)) ([47c2955](https://github.com/atomicpages/sensored/commit/47c2955ccb2daf8eb717d8ceb65fcf1d70b00735))
 
+## 1.7.1
+
+### Patch Changes
+
+- [#13](https://github.com/atomicpages/sensored/pull/13) [`6608787`](https://github.com/atomicpages/sensored/commit/6608787db147f83a88588360fe0aa24ef9b8624b) Thanks [@atomicpages](https://github.com/atomicpages)! - Preserve parentheses, brackets, and quotation marks around names detected by
+  `person_name` across versions of `compromise`.
+
+- [#13](https://github.com/atomicpages/sensored/pull/13) [`87780c5`](https://github.com/atomicpages/sensored/commit/87780c598ad58f2aa726376310a9519991be7e5c) Thanks [@atomicpages](https://github.com/atomicpages)! - Fix excessive regex backtracking in the investment account detector during
+  complete-string and streaming redaction. Reported by F1Security Team HLML
+  (@HLMLSAMDO).
+
 # 1.0.0 (2026-09-29)
 
 
