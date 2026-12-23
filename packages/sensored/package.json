@@ -65,9 +65,9 @@
     "eval:score": "bun eval/cli.ts score eval/corpus.json eval/report.json eval/baseline.json",
     "generate:bloom": "bun scripts/generate-bloom-filter.ts",
     "test": "bun test --randomize",
-    "typecheck": "tsc --noEmit --incremental -p tsconfig.src.json",
-    "typecheck:build": "tsc --noEmit --incremental",
-    "typecheck:test": "tsc --noEmit --incremental -p tsconfig.test.json"
+    "typecheck": "bun check -p tsconfig.src.json",
+    "typecheck:build": "bun check -p tsconfig.json",
+    "typecheck:test": "bun check -p tsconfig.test.json"
   },
   "peerDependencies": {
     "@typesafe-ai/sdk": "^1.0.0",

@@ -33,6 +33,8 @@ This is a Bun workspace monorepo:
 The root `package.json` is private and orchestrates the workspace. Shared
 devDependencies live at the root. Each package has its own `tsconfig.json`
 extending `tsconfig.base.json` at the root.
+Development and CI use Bun 1.5, and the workspace type-check scripts run
+`bun check` against their existing TypeScript configurations.
 
 Changesets opens a version PR on pushes to main through
 `.github/workflows/release.yml`. The version script refreshes the Bun lockfile.

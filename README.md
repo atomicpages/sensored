@@ -400,6 +400,8 @@ documentation.
 
 ## Development
 
+Use Bun 1.5 or later for development. The type-check scripts use `bun check`.
+
 ```bash
 bun install          # install dependencies
 bun test             # run tests

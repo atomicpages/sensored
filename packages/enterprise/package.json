@@ -24,7 +24,7 @@
     "build": "tsdown",
     "lint": "biome check . --diagnostic-level error",
     "test": "bun test",
-    "typecheck": "tsc --noEmit --incremental"
+    "typecheck": "bun check -p tsconfig.json"
   },
   "dependencies": {
     "sensored": "workspace:*"
