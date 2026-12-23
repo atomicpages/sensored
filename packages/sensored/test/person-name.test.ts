@@ -34,6 +34,11 @@ describe("person-name complete-string processing", () => {
     ["before John Smith after", "before [PERSON_NAME] after"],
     ["John Smith.", "[PERSON_NAME]."],
     ["(John Smith)", "([PERSON_NAME])"],
+    ["[John Smith] called.", "[[PERSON_NAME]] called."],
+    ['Name: "John Smith"', 'Name: "[PERSON_NAME]"'],
+    ["“John Smith”", "“[PERSON_NAME]”"],
+    ["(Robert Downey Jr.)", "([PERSON_NAME])"],
+    ["John O'Brien", "[PERSON_NAME]"],
     [
       "Margot's PCOS is progressively worse",
       "[PERSON_NAME]'s PCOS is progressively worse",
@@ -57,10 +62,12 @@ describe("person-name complete-string processing", () => {
   });
 
   test("inspection uses original UTF-16 spans and values", () => {
-    const result = redactor.inspect("Name: John Smith");
-    expect(result.text).toBe("Name: [PERSON_NAME]");
+    const result = redactor.inspect("Name: (John Smith) called.");
+    expect(result.text).toBe("Name: ([PERSON_NAME]) called.");
     expect(result.groups).toHaveLength(1);
     expect(result.groups[0]?.matches[0]).toMatchObject({
+      start: 7,
+      end: 17,
       value: "John Smith",
       ruleId: "person_name",
       entityType: "person_name",
