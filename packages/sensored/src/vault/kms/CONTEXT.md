@@ -64,8 +64,9 @@ types come from `"types": ["bun"]` in `tsconfig.src.json`.
 
 ## Exports
 
-Per-provider subpaths only — providers are never re-exported from `./vault` or
-the root entry, so those stay browser-safe:
+The barrel exports provider classes and options plus the shared `VaultProvider`
+type. The root entry remains portable, and the local vault entry loads without
+cloud SDKs.
 
 - `sensored/vault/kms` — barrel
 - `sensored/vault/kms/aws` / `/gcp` / `/azure` / `/hashicorp` / `/workos`
