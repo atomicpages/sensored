@@ -18,8 +18,8 @@ const redactor = createRedactor({
   rules: { person_name: { action: "redact" } },
 });
 
-redactor.redact("The meeting was chaired by Dr. Sarah Johnson.");
-// "The meeting was chaired by [PERSON_NAME_1]."
+redactor.redact('The speaker was "John Smith".');
+// 'The speaker was "[PERSON_NAME]".'
 ```
 
 - **ID**: `person_name`

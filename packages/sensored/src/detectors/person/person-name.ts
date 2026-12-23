@@ -4,13 +4,13 @@ import { Detector } from "../base";
 
 interface PersonTerm {
   readonly tags: readonly string[];
-}
-
-interface PersonMatch {
   readonly offset: {
     readonly start: number;
     readonly length: number;
   };
+}
+
+interface PersonMatch {
   readonly terms: readonly PersonTerm[];
 }
 
@@ -48,8 +48,6 @@ function getNlp(): NlpFunction | null {
   return nlpFn ?? null;
 }
 
-const trailingPunctuation = /[.,;:)\]}>?!]$/;
-
 export class PersonNameDetector extends Detector {
   readonly id = "person_name";
   readonly entityType = "person_name";
@@ -77,19 +75,18 @@ export class PersonNameDetector extends Detector {
     const people = nlp(text).people().out("offset");
 
     for (const person of people) {
-      const start = person.offset.start;
-      let end = start + person.offset.length;
-
+      // Term offsets exclude surrounding punctuation across compromise versions.
+      const firstTerm = person.terms[0];
       const lastTerm = person.terms[person.terms.length - 1];
-      const isAbbreviation = lastTerm?.tags.includes("Abbreviation") ?? false;
+      if (!firstTerm || !lastTerm) {
+        continue;
+      }
 
-      if (!isAbbreviation) {
-        while (
-          end > start &&
-          trailingPunctuation.test(text.slice(start, end))
-        ) {
-          end--;
-        }
+      const start = firstTerm.offset.start;
+      let end = lastTerm.offset.start + lastTerm.offset.length;
+
+      if (lastTerm.tags.includes("Abbreviation") && text[end] === ".") {
+        end++;
       }
 
       if (text.slice(start, end).endsWith("'s")) {

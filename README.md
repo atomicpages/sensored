@@ -53,6 +53,8 @@ await preloadPersonNameDetector();
 const redactor = createRedactor({
   rules: { person_name: { action: "redact" } },
 });
+
+redactor.redact("(John Smith)"); // "([PERSON_NAME])"
 ```
 
 The dependency loads only when preloaded. Alternatively, add
