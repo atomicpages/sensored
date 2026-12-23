@@ -38,6 +38,12 @@ features:
     details:
       Enable restoration mode to get numbered placeholders and a restoration
       map. Reverse redaction back to original text with a single call.
+  - title: Cloud KMS Vault
+    details:
+      MIT-licensed providers for AWS, Google Cloud, Azure, HashiCorp Vault, and
+      WorkOS. Requires sensored v1.8.0 or later.
+    link: /guide/vault#cloud-kms-providers
+    linkText: Explore the vault
   - title: 5 Transformation Actions
     details:
       Redact to type labels, mask with configurable preservation, remove

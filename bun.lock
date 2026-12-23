@@ -31,11 +31,11 @@
         "wikidata-names": "^1.0.0",
       },
     },
-    "packages/enterprise": {
-      "name": "@sensored/enterprise",
-      "version": "0.0.2",
-      "dependencies": {
-        "sensored": "workspace:*",
+    "packages/sensored": {
+      "name": "sensored",
+      "version": "1.7.1",
+      "bin": {
+        "sensored": "./dist/cli/index.mjs",
       },
       "devDependencies": {
         "@aws-sdk/client-kms": "^3.0.0",
@@ -43,45 +43,24 @@
         "@azure/identity": "^4.14.1",
         "@azure/keyvault-keys": "^4.8.0",
         "@google-cloud/kms": "^4.0.0",
-        "@types/bun": "1.4.2",
         "@workos-inc/node": "^7.0.0",
         "fakecloud": "^0.48.1",
         "node-vault": "^0.12.0",
-        "tsdown": "^0.23.0",
-        "typescript": "^7",
       },
       "peerDependencies": {
+        "@anthropic-ai/sdk": "^0.30.0",
         "@aws-sdk/client-kms": "^3.0.0",
         "@azure/abort-controller": "^2.0.0",
         "@azure/identity": "^4.0.0",
         "@azure/keyvault-keys": "^4.8.0",
         "@google-cloud/kms": "^4.0.0",
-        "@workos-inc/node": "^7.0.0",
-        "node-vault": "^0.12.0",
-      },
-      "optionalPeers": [
-        "@aws-sdk/client-kms",
-        "@azure/abort-controller",
-        "@azure/identity",
-        "@azure/keyvault-keys",
-        "@google-cloud/kms",
-        "@workos-inc/node",
-        "node-vault",
-      ],
-    },
-    "packages/sensored": {
-      "name": "sensored",
-      "version": "1.7.1",
-      "bin": {
-        "sensored": "./dist/cli/index.mjs",
-      },
-      "peerDependencies": {
-        "@anthropic-ai/sdk": "^0.30.0",
         "@typesafe-ai/sdk": "^1.0.0",
+        "@workos-inc/node": "^7.0.0",
         "bunyan": "^1.8.0",
         "compromise": "^14.17.0",
         "log4js": "^6.0.0",
         "morgan": "^1.10.0",
+        "node-vault": "^0.12.0",
         "openai": "^4.0.0",
         "pino": "^9.0.0",
         "typescript": "^7",
@@ -89,11 +68,18 @@
       },
       "optionalPeers": [
         "@anthropic-ai/sdk",
+        "@aws-sdk/client-kms",
+        "@azure/abort-controller",
+        "@azure/identity",
+        "@azure/keyvault-keys",
+        "@google-cloud/kms",
         "@typesafe-ai/sdk",
+        "@workos-inc/node",
         "bunyan",
         "compromise",
         "log4js",
         "morgan",
+        "node-vault",
         "openai",
         "pino",
         "winston",
@@ -385,8 +371,6 @@
     "@rolldown/binding-win32-x64-msvc": ["@rolldown/binding-win32-x64-msvc@1.5.1", "", { "os": "win32", "cpu": "x64" }, "sha512-I2xXFSIQL7tWyHfSSlDvzPH/wi9dF4vUNtMjKwQHQxCenDcRKeOjPNquunqPk6hbHDMkMp5nsz3laQ6WXU0Kig=="],
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.1.2", "", {}, "sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA=="],
-
-    "@sensored/enterprise": ["@sensored/enterprise@workspace:packages/enterprise"],
 
     "@shikijs/core": ["@shikijs/core@4.8.2", "", { "dependencies": { "@shikijs/primitive": "4.8.2", "@shikijs/types": "4.8.2", "@shikijs/vscode-textmate": "^10.1.0", "@types/hast": "^3.0.5", "hast-util-to-html": "^9.0.7" } }, "sha512-rMESIYZqufQXLjyBv2L+wZyXLmzS7/GEs0+XMCbiVO9jEBSYWWXZ83HZvCMtJPyrDQ0yQgUafBGQQa2//Hd9Rg=="],
 
@@ -1402,8 +1386,6 @@
 
     "@grpc/proto-loader/yargs": ["yargs@17.7.3", "", { "dependencies": { "cliui": "^8.0.1", "escalade": "^3.1.1", "get-caller-file": "^2.0.5", "require-directory": "^2.1.1", "string-width": "^4.2.3", "y18n": "^5.0.5", "yargs-parser": "^21.1.1" } }, "sha512-GZtjxm/J/4TSxuL3FNYjCmLktBTnIw/rVmKSIyKeYAZpmJB2ig9VauCC5xsa82GNKVKDAqpOn3KVzNt0zmrU0g=="],
 
-    "@sensored/enterprise/@types/bun": ["@types/bun@1.4.2", "", { "dependencies": { "bun-types": "1.4.2" } }, "sha512-GimotNn7+ZV0uVArItBbriZsR1oNf0+WTzPkdcFrzShI7k2norL0uzEaJT8T33dWr7O/c9ZDuAFQrctKCi72oQ=="],
-
     "@types/body-parser/@types/node": ["@types/node@17.0.45", "", {}, "sha512-w+tIMs3rq2afQdsPJlODhoUEKzFP1ayaoyl1CcnwtIlsVe7K7bA1NGm4s3PraqTLlXnbIN84zuBlxBWo1u9BLw=="],
 
     "@types/cookies/@types/express": ["@types/express@5.0.6", "", { "dependencies": { "@types/body-parser": "*", "@types/express-serve-static-core": "^5.0.0", "@types/serve-static": "^2" } }, "sha512-sKYVuV7Sv9fbPIt/442koC7+IIwK5olP1KWeD88e/idgoJqDm3JV/YUiPwkoKK92ylff2MGxSz1CSjsXelx0YA=="],
@@ -1473,8 +1455,6 @@
     "@grpc/proto-loader/yargs/string-width": ["string-width@4.2.3", "", { "dependencies": { "emoji-regex": "^8.0.0", "is-fullwidth-code-point": "^3.0.0", "strip-ansi": "^6.0.1" } }, "sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g=="],
 
     "@grpc/proto-loader/yargs/yargs-parser": ["yargs-parser@21.1.1", "", {}, "sha512-tVpsJW7DdjecAiFpbIB1e3qxIQsE6NoPc5/eTdrbbIC4h0LVsWhnoa3g+m2HclBIujHzsxZ4VJVA+GUuc2/LBw=="],
-
-    "@sensored/enterprise/@types/bun/bun-types": ["bun-types@1.4.2", "", { "dependencies": { "@types/node": "*" } }, "sha512-bxV1FgK7yBIzjRe5zBozIM4Bem11ZJcCXSrjWRG3YWLt8yFDePu4cLjpebO8OvPeIE9trbyPF4fuj3Cia4Fj3w=="],
 
     "@types/cookies/@types/express/@types/express-serve-static-core": ["@types/express-serve-static-core@5.1.5", "", { "dependencies": { "@types/node": "*", "@types/qs": "*", "@types/range-parser": "*", "@types/send": "*" } }, "sha512-vsgs5l0MlHl43fH/q0GQ4lBU0NigaeQG2ojxaxA4moG/bIUIR4MytMMUCZ+zopYF0DFJFLP1ZaIriUbym0674A=="],
 

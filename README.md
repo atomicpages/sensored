@@ -295,10 +295,11 @@ const map = await open(sealed, provider);
 session.dispose(); // zeroes the DEK from memory
 ```
 
-Requires Node.js 20+ or Bun. Cloud KMS providers (AWS KMS, GCP KMS, Azure Key
-Vault, HashiCorp Vault, WorkOS EKM) available in `@sensored/enterprise`. See
-the [Vault guide](https://atomicpages.github.io/sensored/guide/vault) for
-details.
+Requires Node.js 20+ or Bun. MIT-licensed cloud KMS providers for AWS, Google
+Cloud, Azure, HashiCorp Vault, and WorkOS require `sensored` v1.8.0 or later.
+See the
+[Vault guide](https://atomicpages.github.io/sensored/guide/vault) for setup
+and migration details.
 
 ## Presets
 

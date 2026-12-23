@@ -26,7 +26,6 @@ Bun regression tests. Each meaningful logic directory has a CONTEXT.md.
 This is a Bun workspace monorepo:
 
 - `packages/sensored/` — the `sensored` npm package (MIT)
-- `packages/enterprise/` — the `@sensored/enterprise` npm package (commercial EULA)
 - `example/` — usage examples (not published)
 - `docs/` — VitePress documentation site
 
@@ -38,7 +37,7 @@ Development and CI use Bun 1.5, and the workspace type-check scripts run
 
 Changesets opens a version PR on pushes to main through
 `.github/workflows/release.yml`. The version script refreshes the Bun lockfile.
-After the PR merges, the workflow packs the workspaces with Bun, publishes new
+After the PR merges, the workflow packs the sensored workspace with Bun, publishes new
 versions through npm trusted publishing, and attaches CLI binaries to the
 `sensored` GitHub release. Conventional commits are enforced by commitlint
 (`commitlint.config.ts`) via a `.husky/commit-msg` hook. Interactive commit

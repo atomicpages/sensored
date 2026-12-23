@@ -35,7 +35,6 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
 
       - run: bun run --filter sensored build
-      - run: bun run --filter @sensored/enterprise build
 
       - name: Create Release Pull Request or Publish
         id: changesets
@@ -47,7 +46,6 @@ jobs:
           pr-title: "chore: version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_READ_TOKEN: ${{ secrets.NPM_READ_TOKEN }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]

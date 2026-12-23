@@ -76,6 +76,12 @@ The `semantic` feature uses `@typesafe-ai/sdk` (optional peer dependency). It
 requires network access to the TypeSafe API and works in all runtimes that
 support `fetch()`.
 
+### Vault and cloud KMS
+
+The vault uses `node:crypto` and requires Node.js 20+ or Bun. Cloud KMS
+providers require `sensored` v1.8.0 or later, the corresponding optional SDK,
+and network access to the key service. See the [Vault guide](/guide/vault#cloud-kms-providers).
+
 ### CLI
 
 The `sensored` CLI is Bun-only. The core library and all adapters work in any
@@ -83,11 +89,12 @@ runtime.
 
 ## CI verification
 
-The `runtime-smoke.yml` workflow runs on every push and pull request:
+The `ci.yml` workflow runs on every push and pull request:
 
 1. **Build** — builds `dist/` with Bun
 2. **Node.js** — imports `dist/src/index.mjs` in Node.js 20 and verifies
    redaction works
 3. **Deno** — imports `dist/src/index.mjs` in Deno and verifies redaction works
-4. **Edge/Browser** — scans `dist/src/` for `node:` imports to verify
-   browser/edge compatibility
+4. **Edge/Browser** — builds browser bundles for the core, session, and adapter
+   entry points. The check fails if any of their dependencies imports a
+   `node:` module.
