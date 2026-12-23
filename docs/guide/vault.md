@@ -249,7 +249,7 @@ bun add @aws-sdk/client-kms
 ```
 
 ```ts
-import { AwsKmsProvider } from "sensored/vault/kms/aws-kms";
+import { AwsKmsProvider } from "sensored/vault/kms/aws";
 
 const provider = new AwsKmsProvider({
   keyId: "arn:aws:kms:us-east-1:123456789012:key/abc-def",
@@ -264,7 +264,7 @@ bun add @google-cloud/kms
 ```
 
 ```ts
-import { GcpKmsProvider } from "sensored/vault/kms/gcp-kms";
+import { GcpKmsProvider } from "sensored/vault/kms/gcp";
 
 const provider = new GcpKmsProvider({
   keyName: "projects/my-project/locations/global/keyRings/my-ring/cryptoKeys/my-key",
@@ -278,7 +278,7 @@ bun add @azure/abort-controller @azure/identity @azure/keyvault-keys
 ```
 
 ```ts
-import { AzureKeyVaultProvider } from "sensored/vault/kms/azure-key-vault";
+import { AzureKeyVaultProvider } from "sensored/vault/kms/azure";
 
 const provider = new AzureKeyVaultProvider({
   vaultUrl: "https://my-vault.vault.azure.net",
@@ -295,7 +295,7 @@ bun add node-vault
 ```
 
 ```ts
-import { HashiCorpVaultProvider } from "sensored/vault/kms/hashicorp-vault";
+import { HashiCorpVaultProvider } from "sensored/vault/kms/hashicorp";
 
 const provider = new HashiCorpVaultProvider({
   vaultUrl: "https://vault.example.com",
@@ -312,7 +312,7 @@ bun add @workos-inc/node
 ```
 
 ```ts
-import { WorkOsEkmProvider } from "sensored/vault/kms/workos-ekm";
+import { WorkOsEkmProvider } from "sensored/vault/kms/workos";
 
 const provider = new WorkOsEkmProvider({
   apiKey: process.env.WORKOS_API_KEY!,
