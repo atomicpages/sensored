@@ -60,18 +60,13 @@ export class JevProvider implements SemanticProvider {
           : instructions;
 
       questions[`q${i}`] = sdk.noul(
-        questionInstructions as EntryType,
-        criteria
-          ? {
-              true: criteria.true as EntryType,
-              false: criteria.false as EntryType,
-            }
-          : undefined,
+        questionInstructions as NonNullable<EntryType>,
+        criteria,
       );
     }
 
     const response = await client.systemOne({
-      state: null,
+      state: {},
       questions,
     });
 

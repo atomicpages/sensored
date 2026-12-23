@@ -138,11 +138,7 @@ export interface RemoveRule {
 }
 
 export type RuleSetting =
-  | RedactRule
-  | FormatPreserveRule
-  | TokenReplaceRule
-  | MaskRule
-  | RemoveRule;
+  RedactRule | FormatPreserveRule | TokenReplaceRule | MaskRule | RemoveRule;
 export interface ActiveRule {
   readonly detector: Detector;
   readonly setting: RuleSetting;

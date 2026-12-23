@@ -1,8 +1,7 @@
 import type { RedactorConfig } from "../src/types";
 
 export type ConfigInput =
-  | RedactorConfig
-  | (() => RedactorConfig | Promise<RedactorConfig>);
+  RedactorConfig | (() => RedactorConfig | Promise<RedactorConfig>);
 
 export function defineConfig(config: ConfigInput): ConfigInput {
   if (typeof config === "function") {

@@ -9,11 +9,7 @@ import { renderTokenReplace } from "./token-replace";
 // ---------------------------------------------------------------------------
 
 type ActionType =
-  | "remove"
-  | "redact"
-  | "format-preserve"
-  | "token-replace"
-  | "mask";
+  "remove" | "redact" | "format-preserve" | "token-replace" | "mask";
 
 interface WinningAction {
   action: ActionType;

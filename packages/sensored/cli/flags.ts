@@ -1,12 +1,7 @@
 import type { RedactorConfig, RuleSetting } from "../src/types";
 
 export type RuleAction =
-  | "redact"
-  | "mask"
-  | "remove"
-  | "format-preserve"
-  | "token-replace"
-  | "off";
+  "redact" | "mask" | "remove" | "format-preserve" | "token-replace" | "off";
 
 const ACTION_TO_RULE: Record<string, RuleSetting> = {
   redact: { action: "redact" },
