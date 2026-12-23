@@ -19,6 +19,9 @@
     "prepare": "husky",
     "audit": "bun audit --ignore GHSA-vfj7-8cjw-p6xm --ignore GHSA-ch52-4w7c-c8xp --ignore GHSA-pxg6-pf52-xh8x --ignore GHSA-4mjr-xmp4-gh2g --ignore GHSA-q8mj-m7cp-5q26 --ignore GHSA-w7fw-mjwx-w883 --ignore GHSA-w5hq-g745-h8pq"
   },
+  "overrides": {
+    "qs": "6.17.2"
+  },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@biomejs/biome": "2.5.15",
@@ -42,7 +45,7 @@
     "publint": "^0.3.25",
     "tsdown": "^0.23.0",
     "vitepress": "^2.0.0-alpha.20",
-    "vitepress-plugin-llms": "^1.14.0",
+    "vitepress-plugin-llms": "^1.15.0",
     "wikidata-names": "^1.0.0"
   }
 }

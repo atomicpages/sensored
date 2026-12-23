@@ -64,7 +64,7 @@
   "devDependencies": {
     "@aws-sdk/client-kms": "^3.0.0",
     "@azure/abort-controller": "^2.0.0",
-    "@azure/identity": "^4.0.0",
+    "@azure/identity": "^4.14.1",
     "@azure/keyvault-keys": "^4.8.0",
     "@biomejs/biome": "2.5.14",
     "@google-cloud/kms": "^4.0.0",
