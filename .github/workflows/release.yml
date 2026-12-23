@@ -31,7 +31,7 @@ jobs:
 
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: '22'
+          node-version: '26'
           registry-url: 'https://registry.npmjs.org'
 
       - run: bun run --filter sensored build
@@ -41,12 +41,13 @@ jobs:
         id: changesets
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51
         with:
-          version-script: bunx changeset version && bun install
+          version-script: bun run changeset:version
           publish-script: bun run scripts/changeset-publish.ts
           commit-message: "chore: version packages"
           pr-title: "chore: version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_READ_TOKEN: ${{ secrets.NPM_READ_TOKEN }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
@@ -55,7 +56,7 @@ jobs:
   binaries:
     name: Build binaries
     needs: release
-    if: needs.release.outputs.published == 'true'
+    if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -75,9 +76,10 @@ jobs:
 
       - name: Get sensored version
         id: version
+        env:
+          PUBLISHED: ${{ needs.release.outputs.published-packages }}
         run: |
-          PUBLISHED='${{ needs.release.outputs.published-packages }}'
-          VERSION=$(echo "$PUBLISHED" | jq -r '.[] | select(.name == "sensored") | .version')
+          VERSION=$(jq -r '.[] | select(.name == "sensored") | .version' <<< "$PUBLISHED")
           if [ -z "$VERSION" ] || [ "$VERSION" = "null" ]; then
             echo "skip=true" >> $GITHUB_OUTPUT
           else

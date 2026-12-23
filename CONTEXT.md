@@ -34,9 +34,11 @@ The root `package.json` is private and orchestrates the workspace. Shared
 devDependencies live at the root. Each package has its own `tsconfig.json`
 extending `tsconfig.base.json` at the root.
 
-The package is published as `sensored` on npm. Versioning is automated via
-semantic-release (`.releaserc.json`) triggered on push to main by
-`.github/workflows/release.yml`. Conventional commits are enforced by commitlint
+Changesets opens a version PR on pushes to main through
+`.github/workflows/release.yml`. The version script refreshes the Bun lockfile.
+After the PR merges, the workflow packs the workspaces with Bun, publishes new
+versions through npm trusted publishing, and attaches CLI binaries to the
+`sensored` GitHub release. Conventional commits are enforced by commitlint
 (`commitlint.config.ts`) via a `.husky/commit-msg` hook. Interactive commit
 prompts are available via `bun run cz` (commitizen with
 `cz-conventional-changelog` adapter, configured in `.czrc`).

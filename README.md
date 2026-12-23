@@ -412,6 +412,9 @@ bun run eval:generate && bun run eval:score  # run eval suite
 bun run bench        # run benchmarks
 ```
 
+Add a changeset with `bun run changeset` when a change needs an npm release.
+Merging the generated version PR publishes the new versions.
+
 ## Acknowledgments
 
 Thanks to F1Security Team HLML (@HLMLSAMDO) for privately reporting a

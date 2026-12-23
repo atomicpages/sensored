@@ -1,5 +1,8 @@
 # Changelog
 
+Find versioned release notes and prebuilt CLI binaries on
+[GitHub Releases](https://github.com/atomicpages/sensored/releases).
+
 ## 131 detectors, 13 domains, 11 presets
 
 ### Detectors
