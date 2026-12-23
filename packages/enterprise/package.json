@@ -1,6 +1,6 @@
 {
   "name": "@sensored/enterprise",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Cloud KMS provider integrations for sensored vault encryption",
   "license": "SEE LICENSE IN LICENSE.md",
   "author": "Dennis Thompson",
