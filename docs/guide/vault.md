@@ -36,8 +36,7 @@ The `VaultProvider` interface defines four methods for envelope encryption:
 - **`decrypt()`** — Decrypts a ciphertext string.
 
 The MIT-licensed `sensored` package ships `LocalVaultProvider`. Cloud KMS
-providers (AWS KMS, GCP KMS, Azure Key Vault, HashiCorp Vault, WorkOS EKM)
-are available in the commercial `@sensored/enterprise` package.
+providers require `sensored` v1.8.0 or later. See [Cloud KMS providers](#cloud-kms-providers).
 
 ## LocalVaultProvider
 
@@ -234,32 +233,104 @@ try {
 | `VAULT_DEK_GENERATION_FAILED` | DEK generation failed |
 | `VAULT_DEK_DECRYPT_FAILED` | DEK decryption failed |
 
-## Enterprise providers
+## Cloud KMS providers
 
-Cloud KMS providers are available in `@sensored/enterprise`:
+> These MIT-licensed providers require `sensored` v1.8.0 or later.
+
+Install only the optional SDKs for the provider you use. SDKs load lazily when
+first needed. Configure credentials and key permissions with your provider.
+Each example can pass its `provider` to `seal()`, `open()`, or
+`createEncryptedSession()`.
+
+### AWS KMS
+
+```bash
+bun add @aws-sdk/client-kms
+```
 
 ```ts
-import { AwsKmsProvider } from "@sensored/enterprise";
+import { AwsKmsProvider } from "sensored/vault/kms/aws-kms";
 
 const provider = new AwsKmsProvider({
   keyId: "arn:aws:kms:us-east-1:123456789012:key/abc-def",
-  // Optional: override default AWS SDK credentials
   region: "us-east-1",
 });
 ```
 
-Supported providers:
+### Google Cloud KMS
 
-| Provider | Class | Key manager |
-| --- | --- | --- |
-| AWS KMS | `AwsKmsProvider` | AWS KMS |
-| GCP KMS | `GcpKmsProvider` | Google Cloud KMS |
-| Azure Key Vault | `AzureKeyVaultProvider` | Azure Key Vault |
-| HashiCorp Vault | `HashiCorpVaultProvider` | HashiCorp Vault Transit Engine |
-| WorkOS EKM | `WorkosEkmProvider` | WorkOS Enterprise Key Manager |
+```bash
+bun add @google-cloud/kms
+```
 
-All cloud SDKs are lazy-loaded with no hard dependencies. Install the
-corresponding SDK package only when using that provider.
+```ts
+import { GcpKmsProvider } from "sensored/vault/kms/gcp-kms";
+
+const provider = new GcpKmsProvider({
+  keyName: "projects/my-project/locations/global/keyRings/my-ring/cryptoKeys/my-key",
+});
+```
+
+### Azure Key Vault
+
+```bash
+bun add @azure/abort-controller @azure/identity @azure/keyvault-keys
+```
+
+```ts
+import { AzureKeyVaultProvider } from "sensored/vault/kms/azure-key-vault";
+
+const provider = new AzureKeyVaultProvider({
+  vaultUrl: "https://my-vault.vault.azure.net",
+  keyName: "my-key",
+});
+```
+
+The key must support RSA-OAEP-256 encryption and decryption.
+
+### HashiCorp Vault
+
+```bash
+bun add node-vault
+```
+
+```ts
+import { HashiCorpVaultProvider } from "sensored/vault/kms/hashicorp-vault";
+
+const provider = new HashiCorpVaultProvider({
+  vaultUrl: "https://vault.example.com",
+  token: process.env.VAULT_TOKEN!,
+  keyName: "my-key",
+  // mountPath defaults to "transit".
+});
+```
+
+### WorkOS EKM
+
+```bash
+bun add @workos-inc/node
+```
+
+```ts
+import { WorkOsEkmProvider } from "sensored/vault/kms/workos-ekm";
+
+const provider = new WorkOsEkmProvider({
+  apiKey: process.env.WORKOS_API_KEY!,
+  ekmId: process.env.WORKOS_EKM_ID!,
+  keyId: process.env.WORKOS_KEY_ID!,
+});
+```
+
+All five classes are also exported from `sensored/vault/kms`.
+Existing `@sensored/enterprise` consumers can migrate to v1.8.0 or later by changing
+imports, for example:
+
+```ts
+// Before
+import { AwsKmsProvider } from "@sensored/enterprise";
+// After
+import { AwsKmsProvider } from "sensored/vault/kms";
+```
 
 ## Platform requirements
 

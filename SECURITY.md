@@ -23,14 +23,16 @@ the vulnerability publicly until a fix has been released.
 sensored is a **deterministic text-redaction library**. It scans input text for
 PII patterns (emails, phone numbers, SSNs, payment cards, API keys, etc.) and
 replaces them with placeholders, masks, or deterministic fake values. It is a
-pure library with no HTTP server, no database, and no network calls.
+library with no HTTP server or database. Core redaction makes no network
+calls; optional semantic confirmation and cloud KMS providers contact their
+respective services. Cloud KMS providers require `sensored` v1.8.0 or later.
 
 ### What sensored Is Not
 
-sensored is **not** an encryption library. It does not encrypt, hash
-(cryptographically), or otherwise protect PII at rest. The restoration feature
-stores plaintext placeholder → original mappings in memory. Callers are
-responsible for protecting any restoration maps they produce.
+The standard restoration feature stores plaintext placeholder → original mappings
+in memory. The optional vault provides encrypted persistence and encrypted
+sessions, but callers remain responsible for key management and protecting
+plaintext exposed during use.
 
 ### Assets
 
@@ -133,13 +135,13 @@ typed errors when exceeded.
   callbacks executed synchronously. The library trusts this code by design
   (documented in `src/CONTEXT.md`): "Custom synchronous code is trusted and
   cannot be interrupted."
-- **Transport security:** sensored has no network component. TLS, certificate
-  validation, etc. are caller concerns.
+- **Transport security:** Optional integrations use external services. TLS and
+  credential configuration for those services are caller concerns.
 
 ## Dependency Security
 
-- **Runtime:** This is a library with zero runtime dependencies (peer dependency
-  on `compromise` is optional).
+- **Runtime:** The core library has zero runtime dependencies. Integrations use
+  optional peer dependencies, including provider SDKs for cloud KMS.
 - **Dev dependencies:** Pinned in `bun.lock`; CI uses `--frozen-lockfile`.
 - **Security scanning:** `bun pm scan` runs in CI on every push and PR.
 - **Reporting vulnerable dependencies:** Use the same contact above.

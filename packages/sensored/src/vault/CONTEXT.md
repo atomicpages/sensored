@@ -12,7 +12,8 @@ dek.ts             DEK management: generateDek(), encryptWithDek(), decryptWithD
 local-provider.ts  LocalVaultProvider class + LocalVaultProviderOptions
 seal.ts            seal(), open(), serializeSealedBlob(), deserializeSealedBlob() + type guards
 session.ts         createEncryptedSession()
-index.ts           Barrel exports
+index.ts           Local vault barrel exports
+kms/               Cloud KMS implementations and entry points
 ```
 
 ## Design
@@ -28,13 +29,14 @@ for `local-provider.ts` which needs to slice the combined buffer.
 
 A DEK (data encryption key) encrypts data; the provider's master key encrypts
 the DEK. `LocalVaultProvider` uses a local key or passphrase-derived key as the
-master key. Enterprise providers use cloud KMS.
+master key. Cloud KMS providers use their configured remote key.
 
 ### VaultProvider interface
 
 Four methods + `name` property: `encrypt()`, `decrypt()`,
 `generateDataKey()`, `decryptDataKey()`. The MIT-licensed package ships
-`LocalVaultProvider`. Cloud KMS providers live in `@sensored/enterprise`.
+`LocalVaultProvider`. Cloud KMS providers are exported separately through
+`sensored/vault/kms` and its provider subpaths.
 
 ### LocalVaultProvider
 

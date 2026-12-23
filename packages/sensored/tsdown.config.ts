@@ -1,10 +1,24 @@
 import { defineConfig } from "tsdown";
 
+const kmsExports: Record<string, string> = {
+  "./vault/kms/aws-kms": "./vault/kms/aws",
+  "./vault/kms/azure-key-vault": "./vault/kms/azure",
+  "./vault/kms/gcp-kms": "./vault/kms/gcp",
+  "./vault/kms/hashicorp-vault": "./vault/kms/hashicorp",
+  "./vault/kms/workos-ekm": "./vault/kms/workos",
+};
+
 export default defineConfig({
   entry: [
     "src/index.ts",
     "src/session.ts",
     "src/vault/index.ts",
+    "src/vault/kms/index.ts",
+    "src/vault/kms/aws-kms.ts",
+    "src/vault/kms/azure-key-vault.ts",
+    "src/vault/kms/gcp-kms.ts",
+    "src/vault/kms/hashicorp-vault.ts",
+    "src/vault/kms/workos-ekm.ts",
     "src/adapters/openai.ts",
     "src/adapters/anthropic.ts",
     "src/loggers/bunyan.ts",
@@ -26,7 +40,8 @@ export default defineConfig({
         if (key === "./src") {
           clean["."] = value;
         } else if (key.startsWith("./src/")) {
-          clean[`./${key.slice(6)}`] = value;
+          const subpath = `./${key.slice(6)}`;
+          clean[kmsExports[subpath] ?? subpath] = value;
         } else {
           clean[key] = value;
         }

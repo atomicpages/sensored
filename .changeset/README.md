@@ -20,6 +20,4 @@ bumps, changelogs, and refreshed Bun lockfile. Merging that PR publishes new
 versions to npm and creates GitHub releases. The `sensored` release also
 gets the prebuilt CLI binaries.
 
-If npm metadata for the restricted enterprise package requires authentication,
-configure `NPM_READ_TOKEN` in the `npm` environment with read-only access to that
-package. Publishing uses npm trusted publishing.
+Publishing uses npm trusted publishing.
