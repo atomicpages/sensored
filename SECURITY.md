@@ -57,10 +57,11 @@ errors with static messages (`src/detectors/base.ts:355-368`).
 **Threat:** Malicious input could trigger catastrophic backtracking in detector
 regex patterns, causing CPU exhaustion.
 
-**Mitigation:** All regex patterns use bounded quantifiers and avoid ambiguous
-nested repetition. Patterns are reviewed during detector onboarding. Input
-length is capped at 1 MiB (`src/index.ts:38`); stream buffer is capped at 65,536
-UTF-16 units (`src/stream.ts:16`).
+**Mitigation:** Review detector patterns for ambiguous repetition during
+onboarding. The investment account detector groups separators with their
+optional labels to avoid repeated backtracking. Regression tests exercise
+long separator runs through complete-string and streaming redaction.
+Input and buffer limits alone cannot prevent excessive backtracking.
 
 #### 3. Prototype Pollution
 
@@ -117,8 +118,9 @@ frozen.
 
 **Threat:** Extremely large inputs could exhaust memory.
 
-**Mitigation:** Complete-string input is capped at `MAX_INPUT_LENGTH` (1 MiB,
-configurable). Stream buffer is capped at 65,536 UTF-16 units. Both limits throw
+**Mitigation:** Complete-string input defaults to a limit of 1,048,576 UTF-16
+code units, configurable via `limits.maxInputLength`. The stream buffer is
+capped at 65,536 UTF-16 code units. Both limits throw
 typed errors when exceeded.
 
 ### Out of Scope
