@@ -6,7 +6,7 @@ export class InvestmentAccountDetector extends ContextDetector {
   readonly replacement = "[INVESTMENT_ACCOUNT]";
 
   protected readonly pattern =
-    /(?:ISA|SIPP|INV(?:ESTMENT)?|PENSION|401K|IRA)[-\s]*(?:ACCOUNT|ACCT|A\/C)?[-\s]*(?:NO|NUM(?:BER)?)?[-\s.:#]*[A-Z0-9](?:[A-Z0-9][\s./-]?){5,18}[A-Z0-9]|(?:TRADING|BROKERAGE|STOCK)[-\s]?(?:ACCOUNT|ACCT|A\/C)?[-\s]?(?:NO|NUM(?:BER)?)?[-\s]?[:#]?\s*[A-Z0-9]{6,14}|(?:LOAN|MORTGAGE|CREDIT)[-\s]?(?:ACCOUNT|ACCT|A\/C)?[-\s]?(?:NO|NUM(?:BER)?)?[-\s]?[:#]?\s*[A-Z0-9]{6,16}/gi;
+    /(?:ISA|SIPP|INV(?:ESTMENT)?|PENSION|401K|IRA)(?:[-\s]*(?:ACCOUNT|ACCT|A\/C))?(?:[-\s]*(?:NO|NUM(?:BER)?))?[-\s.:#]*[A-Z0-9](?:[A-Z0-9][\s./-]?){5,18}[A-Z0-9]|(?:TRADING|BROKERAGE|STOCK)[-\s]?(?:ACCOUNT|ACCT|A\/C)?[-\s]?(?:NO|NUM(?:BER)?)?[-\s]?[:#]?\s*[A-Z0-9]{6,14}|(?:LOAN|MORTGAGE|CREDIT)[-\s]?(?:ACCOUNT|ACCT|A\/C)?[-\s]?(?:NO|NUM(?:BER)?)?[-\s]?[:#]?\s*[A-Z0-9]{6,16}/gi;
   protected readonly contextLabels =
     "(?:ISA|SIPP|Invest|Pension|401K|IRA|Account|Fund|Trading|Brokerage|Stock|Loan|Mortgage|Credit)";
   protected readonly labelStrings = [

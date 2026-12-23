@@ -400,7 +400,7 @@ documentation.
 
 ```bash
 bun install          # install dependencies
-bun test             # run tests (5045 tests)
+bun test             # run tests
 bun run typecheck    # typecheck src/ (no Bun types)
 bun run typecheck:build  # typecheck src/ + cli/ (with Bun types)
 bun run typecheck:test   # typecheck tests (with Bun types)
@@ -411,6 +411,9 @@ bun run bench        # run benchmarks
 ```
 
 ## Acknowledgments
+
+Thanks to F1Security Team HLML (@HLMLSAMDO) for privately reporting a
+performance issue in the investment account detector.
 
 I would be remiss if I didn't give a lot of kudos to
 [sam247](https://github.com/sam247) and their wonderful work on

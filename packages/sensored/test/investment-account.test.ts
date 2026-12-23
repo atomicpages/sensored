@@ -5,6 +5,9 @@ describe("investment_account detector — positive cases", () => {
   test.each([
     ["Account ISA NO: AB123456", 8, 24],
     ["Fund SIPP NO: 123456AB", 5, 22],
+    ["Fund SIPP--AB123456", 5, 19],
+    ["Fund SIPP - ACCT: AB123456", 5, 26],
+    ["Fund IRA--A/C - NUMBER.# AB123456", 5, 33],
     ["Account INV NO: AB123456", 8, 24],
     ["Fund INVESTMENT NO: 123456AB", 5, 28],
     ["Account PENSION NO: AB123456", 8, 28],
@@ -124,4 +127,20 @@ describe("investment_account detector — adversarial cases", () => {
     const detections = investmentAccountDetector.detect("Account ISA NO: ");
     expect(detections).toHaveLength(0);
   });
+
+  test("long separator runs finish promptly across presets and APIs", async () => {
+    // A synchronous regex can block the test runner's own timeout.
+    const child = Bun.spawn(
+      [process.execPath, import.meta.dir + "/helpers/investment-account.ts"],
+      { stderr: "pipe" },
+    );
+    // Allow 18 calls at 500 ms each plus process startup.
+    const timeout = setTimeout(() => child.kill("SIGKILL"), 12_000);
+    try {
+      const exitCode = await child.exited;
+      expect(exitCode, await new Response(child.stderr).text()).toBe(0);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }, 15_000);
 });

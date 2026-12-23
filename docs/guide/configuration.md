@@ -102,10 +102,12 @@ createRedactor({
 ```
 
 - **maxInputLength** — Maximum input length in UTF-16 code units. Default:
-  `1,048,576` (1 MiB). Inputs exceeding this limit throw an `INPUT_LIMIT` error.
+  `1,048,576`. Inputs exceeding this limit throw an `INPUT_LIMIT` error.
 
 The streaming buffer limit is fixed at `65,536` UTF-16 code units. If the
 internal buffer exceeds this, a `BUFFER_LIMIT` error is thrown.
+
+These limits control input size. Neither sets a time limit on detector execution.
 
 ### allowlist
 
