@@ -33,7 +33,7 @@
     },
     "packages/sensored": {
       "name": "sensored",
-      "version": "1.7.1",
+      "version": "1.8.0",
       "bin": {
         "sensored": "./dist/cli/index.mjs",
       },

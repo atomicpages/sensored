@@ -47,6 +47,25 @@
 
 * add bunyan and log4js logger adapters, move loggers to src/loggers/ ([#1](https://github.com/atomicpages/sensored/issues/1)) ([47c2955](https://github.com/atomicpages/sensored/commit/47c2955ccb2daf8eb717d8ceb65fcf1d70b00735))
 
+## 1.8.0
+
+### Minor Changes
+
+- [#16](https://github.com/atomicpages/sensored/pull/16) [`09ae059`](https://github.com/atomicpages/sensored/commit/09ae059127a5ea5b7ef49c82ba5118e623bf4d38) Thanks [@atomicpages](https://github.com/atomicpages)! - Add cloud KMS vault providers, formerly the separate `@sensored/enterprise`
+  package (now MIT-licensed like the rest of sensored). Import them from
+  `sensored/vault/kms/*`:
+  
+  - `sensored/vault/kms` — barrel re-exporting all providers
+  - `sensored/vault/kms/aws` — `AwsKmsProvider` (AWS KMS, native data-key API)
+  - `sensored/vault/kms/gcp` — `GcpKmsProvider` (Google Cloud KMS)
+  - `sensored/vault/kms/azure` — `AzureKeyVaultProvider` (Azure Key Vault)
+  - `sensored/vault/kms/hashicorp` — `HashiCorpVaultProvider` (Vault transit)
+  - `sensored/vault/kms/workos` — `WorkOsEkmProvider` (WorkOS EKM)
+  
+  All cloud SDKs remain optional peer dependencies, lazy-loaded at runtime.
+  If you used `@sensored/enterprise`, install `sensored` and swap the import
+  specifier — the provider classes and options are unchanged.
+
 ## 1.7.1
 
 ### Patch Changes
