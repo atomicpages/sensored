@@ -756,3 +756,29 @@ by the vault module.
 
 The `sensored/vault/kms` barrel and per-provider subpaths expose cloud KMS
 providers. See `vault/kms/CONTEXT.md` for provider details.
+
+## Audit events
+
+`audit.ts` defines the audit event emission interfaces: `AuditAction`
+(`RuleSetting["action"]` — no type duplication), `AuditEvent` (metadata-only,
+never contains original PII), `AuditSink` (sync `write()`, async `flush()` and
+`close()` returning `Promise<void>`), and `emitAuditEvents()` (extracted from
+`index.ts` to centralize emission logic). `RedactorConfig.auditSink` accepts an
+`AuditSink`; when configured, `report: true` is forced internally so inspection
+groups are always populated, and `emitAuditEvents()` is called after `redact()`,
+`inspect()` (with `detectOnly: true` so replacement is `[DETECT_ONLY]`),
+`redactAsync()`, and stream processing. One audit event is
+emitted per detection (not per group), carrying the group's winning action.
+Sink errors are swallowed so audit logging never breaks the redaction pipeline.
+`InspectionGroup.action` is set by the engine when `report: true`; it is
+optional on the interface (non-breaking for existing consumers). `StreamOptions`
+accepts `auditSink` and the stream's `emitSegments()` adjusts match offsets to
+absolute positions before writing events. `validate.ts` allows `auditSink`
+in `CONFIG_KEYS` and validates its shape (`isRecord` + `typeof write === "function"`).
+`emitAuditEvents` is exported from `audit.ts` but NOT
+re-exported from the package barrel (`index.ts`) — internal use only.
+
+`sensored/observability` collects the audit sinks, OpenTelemetry redaction
+processors, and Langfuse mask adapter. The granular `sensored/audit/*`,
+`sensored/otel/*`, and `sensored/langfuse/mask` entries expose individual
+integrations. OpenTelemetry peers are optional.
