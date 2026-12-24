@@ -41,12 +41,19 @@
     ".": "./dist/src/index.mjs",
     "./adapters/anthropic": "./dist/src/adapters/anthropic.mjs",
     "./adapters/openai": "./dist/src/adapters/openai.mjs",
+    "./audit/composite": "./dist/src/audit/composite.mjs",
+    "./audit/otel": "./dist/src/audit/otel.mjs",
+    "./audit/otel-metrics": "./dist/src/audit/otel-metrics.mjs",
+    "./langfuse/mask": "./dist/src/langfuse/mask.mjs",
     "./loggers/bunyan": "./dist/src/loggers/bunyan.mjs",
     "./loggers/console": "./dist/src/loggers/console.mjs",
     "./loggers/log4js": "./dist/src/loggers/log4js.mjs",
     "./loggers/morgan": "./dist/src/loggers/morgan.mjs",
     "./loggers/pino": "./dist/src/loggers/pino.mjs",
     "./loggers/winston": "./dist/src/loggers/winston.mjs",
+    "./observability": "./dist/src/observability.mjs",
+    "./otel/log-processor": "./dist/src/otel/log-processor.mjs",
+    "./otel/span-processor": "./dist/src/otel/span-processor.mjs",
     "./session": "./dist/src/session.mjs",
     "./vault": "./dist/src/vault/index.mjs",
     "./vault/kms": "./dist/src/vault/kms/index.mjs",
@@ -92,7 +99,10 @@
     "@azure/identity": "^4.0.0",
     "@google-cloud/kms": "^4.0.0",
     "node-vault": "^0.12.0",
-    "@workos-inc/node": "^7.0.0"
+    "@workos-inc/node": "^7.0.0",
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/sdk-logs": "^0.223.0",
+    "@opentelemetry/sdk-trace-base": "^2.0.0"
   },
   "peerDependenciesMeta": {
     "@typesafe-ai/sdk": {
@@ -142,6 +152,15 @@
     },
     "@workos-inc/node": {
       "optional": true
+    },
+    "@opentelemetry/api": {
+      "optional": true
+    },
+    "@opentelemetry/sdk-logs": {
+      "optional": true
+    },
+    "@opentelemetry/sdk-trace-base": {
+      "optional": true
     }
   },
   "publishConfig": {
@@ -158,6 +177,10 @@
     "@google-cloud/kms": "^4.0.0",
     "@workos-inc/node": "^7.0.0",
     "fakecloud": "^0.48.1",
-    "node-vault": "^0.12.0"
+    "node-vault": "^0.12.0",
+    "@opentelemetry/api": "^1.9.1",
+    "@opentelemetry/api-logs": "^0.223.0",
+    "@opentelemetry/sdk-logs": "^0.223.0",
+    "@opentelemetry/sdk-trace-base": "^2.12.0"
   }
 }

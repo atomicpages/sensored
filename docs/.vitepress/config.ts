@@ -97,6 +97,16 @@ export default defineConfig({
               text: "LLM Prompt Redaction",
               link: "/guide/llm-prompt-redaction",
             },
+            { text: "Audit Events", link: "/guide/audit-events" },
+            {
+              text: "OpenTelemetry Audit Sinks",
+              link: "/guide/otel-audit-sinks",
+            },
+            {
+              text: "OpenTelemetry Redaction",
+              link: "/guide/otel-redaction",
+            },
+            { text: "Langfuse", link: "/guide/langfuse" },
           ],
         },
       ],

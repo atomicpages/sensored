@@ -12,6 +12,13 @@ export default defineConfig({
   entry: [
     "src/index.ts",
     "src/session.ts",
+    "src/observability.ts",
+    "src/audit/composite.ts",
+    "src/audit/otel-metrics.ts",
+    "src/audit/otel.ts",
+    "src/langfuse/mask.ts",
+    "src/otel/log-processor.ts",
+    "src/otel/span-processor.ts",
     "src/vault/index.ts",
     "src/vault/kms/index.ts",
     "src/vault/kms/aws-kms.ts",

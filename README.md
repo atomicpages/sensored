@@ -301,6 +301,13 @@ See the
 [Vault guide](https://atomicpages.github.io/sensored/guide/vault) for setup
 and migration details.
 
+## Audit and observability
+
+Send detection metadata to [OpenTelemetry audit sinks](https://atomicpages.github.io/sensored/guide/otel-audit-sinks),
+or redact PII with [OpenTelemetry processors](https://atomicpages.github.io/sensored/guide/otel-redaction)
+and the [Langfuse mask adapter](https://atomicpages.github.io/sensored/guide/langfuse).
+These integrations are part of the MIT-licensed `sensored` package.
+
 ## Presets
 
 | Preset       | Rules | Use case                            |

@@ -50,6 +50,8 @@ light/dark/mono).
   gitignored tree contains private working documents, not site content.
 - The nav bar shows the logo only (`siteTitle: false`) with light/dark variants
   via `themeConfig.logo`.
+- Nav tabs: Playground, Guide, Detectors, API, About. The Guide includes
+  vault providers, audit events, OpenTelemetry, and Langfuse.
 - Favicon is served from `docs/public/favicon.svg` via a `head` link tag in the
   config (note: the `href` includes the `base` prefix `/sensored/`).
 - Default VitePress theme with dark mode support.
