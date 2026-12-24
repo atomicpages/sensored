@@ -47,6 +47,15 @@
 
 * add bunyan and log4js logger adapters, move loggers to src/loggers/ ([#1](https://github.com/atomicpages/sensored/issues/1)) ([47c2955](https://github.com/atomicpages/sensored/commit/47c2955ccb2daf8eb717d8ceb65fcf1d70b00735))
 
+## 1.9.0
+
+### Minor Changes
+
+- [#11](https://github.com/atomicpages/sensored/pull/11) [`aa8d5de`](https://github.com/atomicpages/sensored/commit/aa8d5de0d6d4d8b1cb425e631987e74b2fbce49a) Thanks [@atomicpages](https://github.com/atomicpages)! - Add audit events, OpenTelemetry audit sinks and redaction processors, and the
+  Langfuse mask adapter to the MIT-licensed `sensored` package. Import the
+  integrations from `sensored/observability` or the individual
+  `sensored/audit/*`, `sensored/otel/*`, and `sensored/langfuse/mask` subpaths.
+
 ## 1.8.0
 
 ### Minor Changes
